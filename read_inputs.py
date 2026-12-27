@@ -53,7 +53,7 @@ def read_delete(params:dict[str, str]):
 
 def read_custom(params:dict[str, str]):
     required = {}
-    default = {"type_":"All", "description":"", "start":None, "end":None}
+    default = {"type_":"All", "description":"", "start":None, "end":None, "select":"all"}
     parsed = read_input(params, required, default)
     if parsed["type_"] == "All":
         parsed["type_"] = "" 

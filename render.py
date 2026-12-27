@@ -25,6 +25,15 @@ def list_types(cursor:sql.Cursor):
         html+=f'<option value="{type_}">{type_}</option>'
     return html
 
+
+def list_flow_types():
+    types = db.SELECTS.keys()
+    html = ""
+    for type_ in types:
+        html+=f'<option value="{type_}">{type_.capitalize()}</option>'
+    return html
+
+
 def nullify(input_):
     if type(input_) in {int, float} or input_:
         if type(input_) == list:
@@ -35,6 +44,7 @@ def nullify(input_):
             return input_
         return rnd
     return "-"
+
 
 def main_report(cursor:sql.Cursor, static_dir:str="./static"):
     context = {}

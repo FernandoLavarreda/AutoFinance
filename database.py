@@ -7,6 +7,11 @@ from dataclasses import dataclass
 from typing import Iterable, ClassVar
 from datetime import datetime,timedelta
 
+SELECTS = {
+            "all":"",
+            "positive":"amount > 0",
+            "negative":"amount < 0"
+}
 
 @dataclass
 class Record:
@@ -118,15 +123,10 @@ def date_predicate(start:datetime=None, end:datetime=None):
 
 
 def select_predicate(select:str=""):
-    selects = {
-            "positive":"amount > 0",
-            "negative":"amount < 0",
-            "all":""
-    }
     params = []
     if select:
-        assert select in selects, f"Selection must be of kind: {','.join(list(selects.keys()))}"
-        return selects[select], params
+        assert select in SELECTS, f"Selection must be of kind: {','.join(list(SELECTS.keys()))}"
+        return SELECTS[select], params
     return "", params
 
 

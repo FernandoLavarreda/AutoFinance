@@ -170,25 +170,26 @@ def custom():
         return render_template("custom2.html", **customization)
     cur = cn.cursor()
     options = render.list_types(cur)
+    options_flow = render.list_flow_types()
     cn.close()
     if request.method != "POST": 
-        return render_template("custom2.html", options=options, **customization)
+        return render_template("custom2.html", options=options, options_flow=options_flow, **customization)
     pwh = PasswordHasher()
     try:
         assert "password" in request.form, "" 
         pwh.verify(passwd, request.form["password"])
     except Exception:
-        return render_template("custom2.html", msg=render.err("Incorrect Password"), options=options, **customization)
+        return render_template("custom2.html", msg=render.err("Incorrect Password"), options=options, options_flow=options_flow, **customization)
     try:
         params = read_inputs.read_custom(request.form)
     except Exception as e:
-        return render_template("custom2.html", msg=render.err(str(e)), options=options, **customization)
+        return render_template("custom2.html", msg=render.err(str(e)), options=options, options_flow=options_flow, **customization)
     cleanup(statics)
     cn = sql.connect(DATABASE)
     cur = cn.cursor()
     context = render.custom_report(cursor=cur, **params)
     cn.close()
-    return render_template("custom.html", options=options,  **customization, **context)
+    return render_template("custom.html", options=options, options_flow=options_flow, **customization, **context)
 
 
 @app.route("/all", methods=["GET", "POST"])

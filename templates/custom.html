@@ -17,7 +17,16 @@
 						{{options}}
 						{% endautoescape %}
 						</select></div>
-				</div>
+						</div>
+						<div class="field">
+								<div class="label" for="select">Flow</div>
+						<div>
+						<select class="form-control" name="select" id="select">
+						{% autoescape false %}
+						{{options_flow}}
+						{% endautoescape %}
+						</select></div>
+						</div>
 				<div class="field">
 						<div class="label" for="description">Description</div>
 						<div><input class="form-control" type="text" name="description" id="description"></div>
