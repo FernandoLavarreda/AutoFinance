@@ -150,7 +150,7 @@ def description_predicate(description:str=""):
     return "", params
 
 
-def apply_filters(*, cursor:sql.Cursor=None, select:str="", type_:str="", description:str="", start:datetime=None, end:datetime=None):
+def apply_filters(*, cursor:sql.Cursor=None, select:str="", collapse:bool=False, type_:str="", description:str="", start:datetime=None, end:datetime=None):
     if cursor:
         types = get_types(cursor)
     else:
@@ -274,15 +274,21 @@ def sum_sign(cursor, **kwargs):
     return list(total)[0][0]
     
     
-def get_max(cursor, limit=1, **kwargs):
+def get_max(cursor, limit=1, collapse=False, **kwargs):
     pred, params = apply_filters(cursor=cursor, **kwargs)
-    total = cursor.execute(f"SELECT amount,types.type,description,date FROM records LEFT JOIN types ON records.type=types.id {pred} ORDER BY amount DESC LIMIT ?;", params+[limit,])
+    if collapse:
+        total = cursor.execute(f"SELECT SUM(amount), MAX(typ), description, MAX(date) FROM(SELECT amount,types.type AS typ,description,date FROM records LEFT JOIN types ON records.type=types.id {pred}) GROUP BY description ORDER BY SUM(amount) DESC LIMIT ?;", params+[limit,])
+    else:
+        total = cursor.execute(f"SELECT amount,types.type,description,date FROM records LEFT JOIN types ON records.type=types.id {pred} ORDER BY amount DESC LIMIT ?;", params+[limit,])
     return list(total)
     
 
-def get_min(cursor, limit=1, **kwargs):
+def get_min(cursor, limit=1, collapse=False, **kwargs):
     pred, params = apply_filters(cursor=cursor, **kwargs)
-    total = cursor.execute(f"SELECT amount,types.type,description,date FROM records LEFT JOIN types ON records.type=types.id {pred} ORDER BY amount ASC LIMIT ?;", params+[limit,])
+    if collapse:
+        total = cursor.execute(f"SELECT SUM(amount), MAX(typ), description, MAX(date) FROM(SELECT amount,types.type AS typ,description,date FROM records LEFT JOIN types ON records.type=types.id {pred}) GROUP BY description ORDER BY SUM(amount) ASC LIMIT ?;", params+[limit,])
+    else:
+        total = cursor.execute(f"SELECT amount,types.type,description,date FROM records LEFT JOIN types ON records.type=types.id {pred} ORDER BY amount ASC LIMIT ?;", params+[limit,])
     return list(total)
     
 

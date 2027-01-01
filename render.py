@@ -130,14 +130,14 @@ def custom_report(cursor:sql.Cursor, static_dir:str="./static", force_end_date:d
     if min_:
         tbmin = title
         for mn in min_:
-            tbmin += f'<tr><td>{mn[0]}</td><td>{mn[2]}</td><td>{mn[1]}</td><td>{mn[3]}</td></tr>'
+            tbmin += f'<tr><td>{round(mn[0], 2)}</td><td>{mn[2]}</td><td>{mn[1]}</td><td>{mn[3]}</td></tr>'
         min_ = tbmin+'</tbody></table>'
     else:
         min_ = f'<div class="row"><div class="col"></div><div class="col">-</div></div>'
     if max_:
         tbmax = title
         for mx in max_:
-            tbmax += f'<tr><td>{mx[0]}</td><td>{mx[2]}</td><td>{mx[1]}</td><td>{mx[3]}</td></tr>'
+            tbmax += f'<tr><td>{round(mx[0], 2)}</td><td>{mx[2]}</td><td>{mx[1]}</td><td>{mx[3]}</td></tr>'
         max_ = tbmax+'</tbody></table>'
     else:
         max_ = f'<div class="row"><div class="col"></div><div class="col">-</div></div>'
